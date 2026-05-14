@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перехід до Telegram...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0088cc;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        a {
+            color: #0088cc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background-color: #0088cc;
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+    </style>
+    <script type="text/javascript">
+        // Конфігурація посилань
+        var tgUrl = "tg://resolve?domain=drugstore_org_ua";
+        var webUrl = "https://t.me/drugstore_org_ua";
+
+        // Функція перенаправлення
+        function redirect() {
+            window.location.href = tgUrl;
+
+            // Якщо додаток не відкрився протягом 2 секунд, відкриваємо веб-версію
+            setTimeout(function() {
+                window.location.href = webUrl;
+            }, 2000);
+        }
+
+        // Запуск при завантаженні сторінки
+        window.onload = redirect;
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="loader"></div>
+        <h2>Зачекайте, перенаправляємо вас до Telegram...</h2>
+        <p>Якщо перехід не відбувся автоматично, натисніть на кнопку нижче:</p>
+        <a href="tg://resolve?domain=drugstore_org_ua" class="btn">ВІДКРИТИ ЧАТ</a>
+        <br><br>
+        <p style="font-size: 0.9em; color: #777;">Або перейдіть за <a href="https://t.me/drugstore_org_ua">прямим посиланням</a></p>
+    </div>
+</body>
+</html>
